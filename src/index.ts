@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { generateBlog } from "./CreateBlogsTool.js";
+import { getCollectionSchemas } from "./collectionTools.js";
 
 
 // Create server instance
@@ -17,7 +18,7 @@ server.registerTool(
         inputSchema: {
             topic: z
                 .string()
-        },
+        }
     },
     async ({ topic }: any) => {
 
